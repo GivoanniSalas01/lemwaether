@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estación Meteorológica - Mini Nodo LT</title>
+    <style>
+        :root { --neon: #00ffcc; }
+        body { font-family: 'Segoe UI', sans-serif; background: #121212; color: white; display: flex; flex-direction: column; align-items: center; padding: 20px; margin: 0; }
+        
+        h1 { margin-bottom: 10px; font-weight: 300; letter-spacing: 2px; }
+
+        /* Contenedor Principal Ajustable */
+        .board-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Tamaño máximo en pantalla */
+            aspect-ratio: 1 / 1; /* Mantiene la forma cuadrada de tu foto */
+            background: #1a1a1a;
+            border: 4px solid #333;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            overflow: hidden;
+        }
+
+        /* La imagen real de tu placa */
+        .board-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain; /* Ajusta la imagen sin deformarla */
+        }
+
+        /* Estilo de los cuadros que "sobresalen" */
+        .hotspot {
+            position: absolute;
+            border: 2px solid var(--neon);
+            background: rgba(0, 255, 204, 0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        .hotspot:hover {
+            background: rgba(0, 255, 204, 0.3);
+            transform: scale(1.1) translateY(-10px); /* Efecto de sobresalir */
+            box-shadow: 0 15px 30px rgba(0, 255, 204, 0.6);
+            z-index: 10;
+        }
+
+        /* CONFIGURACIÓN ESPECIAL PARA EL GBAN CON SU IMAGEN */
+        #h-gban {
+            top: 12%; 
+            left: 70%; 
+            width: 18%; 
+            height: 22%;
+            background-image: url('Gban.jpg'); /* Tu imagen del GBAN */
+            background-size: cover;
+            background-position: center;
+            border-width: 3px;
+        }
+        /* CONFIGURACIÓN ESPECIAL PARA EL Feniz CON SU IMAGEN */
+        #h-fenix {
+            top: 12%; 
+            left: 70%; 
+            width: 18%; 
+            height: 30%;
+            background-image: url('fenix.jpg'); /* Tu imagen del GBAN */
+            background-size: cover;
+            background-position: center;
+            border-width: 3px;
+        }
+        /* CONFIGURACIÓN ESPECIAL PARA EL WEATHER ADAPT CON SU IMAGEN */
+        #h-weather {
+            top: 12%; 
+            left: 70%; 
+            width: 18%; 
+            height: 30%;
+            background-image: url('weatheradapt.jpg'); /* Tu imagen del GBAN */
+            background-size: cover;
+            background-position: center;
+            border-width: 3px;
+        }
+        /* POSICIONAMIENTO EXACTO (Basado en placa.jpg) */
+        #h-solar   { top: 22%; left: 18%; width: 18%; height: 20%; }
+        #h-gban    { top: 8%; left: 77%; width: 20%; height: 25%; }
+        #h-fenix   { top: 35%; left: 75%; width: 24%; height: 44%; }
+        #h-weather { top: 38%; left: 43%; width: 30%; height: 60%; }
+        #h-bat     { bottom: 12%; right: 12%; width: 10%; height: 10%; border-radius: 50%; }
+
+        /* Panel de Información inferior */
+        .info-panel {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 30px;
+            padding: 25px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            border-bottom: 5px solid var(--neon);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        #title { color: var(--neon); margin: 0 0 10px 0; font-size: 1.8rem; }
+        #desc { font-size: 1.1rem; line-height: 1.6; color: #ccc; margin: 0; }
+
+        .hint { margin-top: 15px; color: #666; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <h1>MINI NODO LEM WEATHER INTERACTIVO</h1>
+
+    <div class="board-wrapper">
+        <img src="placa.jpg" class="board-img" alt="Placa Electrónica">
+        <!--
+        <div id="h-solar" class="hotspot" onmouseover="update('Carga Solar', 'Gestiona la entrada de energía del panel solar para cargar la batería de litio de forma eficiente.')"></div>
+        -->
+        <div id="h-gban" class="hotspot" onmouseover="update('GBAN', 'El cerebro de la placa. Procesa todos los algoritmos y controla los tiempos de envío de datos.')"></div>
+        
+        <div id="h-fenix" class="hotspot" onmouseover="update('4G Fenix', 'Módulo de comunicaciones avanzadas. Provee conexión a internet móvil y posicionamiento GPS.')"></div>
+        
+        <div id="h-weather" class="hotspot" onmouseover="update('Weather Adpt', 'Puerto de expansión donde se conectan los sensores de viento, lluvia y radiación solar.')"></div>
+        <!--
+        <div id="h-bat" class="hotspot" onmouseover="update('Puerto BAT', 'Conexión directa para la batería de respaldo. Permite que el sistema sea autónomo.')"></div>
+        -->
+    </div>
+
+    <div class="info-panel">
+        <h2 id="title">Explora la Placa</h2>
+        <p id="desc">Pasa el cursor sobre los componentes resaltados para conocer su función técnica.</p>
+    </div>
+
+    <p class="hint">* Si la imagen no carga, verifica que el archivo se llame exactamente placa.jpg</p>
+
+    <script>
+        function update(nombre, texto) {
+            document.getElementById('title').innerText = nombre;
+            document.getElementById('desc').innerText = texto;
+        }
+    </script>
+
+</body>
+</html>
